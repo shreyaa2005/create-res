@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Education Details</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: #f7f9fc;
+    }
+
+    .sidebar {
+      width: 80px;
+      background-color: #081c64;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+      gap: 30px;
+    }
+
+    .sidebar i {
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sidebar i:hover {
+      color: #00ffd5;
+    }
+
+    .sidebar .active {
+      color: #ffdd57;
+    }
+
+    .sidebar .active {
+      color: #ffdd57;
+      font-size: 24px;
+      text-shadow: 0 0 6px #ffdd57;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .main {
+      flex: 1;
+      padding: 40px 60px;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    h2 span {
+      color: #5b46d0;
+    }
+
+    .desc {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background-color: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      max-width: 1000px;
+    }
+
+    .experience-entry {
+      margin-bottom: 30px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    select {
+      padding: 14px;
+      font-size: 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .btns {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+    }
+
+    .btns button, .btns a {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .btn-back {
+      border: 2px solid #000;
+      background-color: #fff;
+      color: #000;
+    }
+
+    .btn-back:hover {
+      background-color: #000;
+      color: #fff;
+    }
+
+    .btn-next {
+      background-color: #00f5a0;
+      color: #000;
+    }
+
+    .btn-next:hover {
+      background-color: #00e090;
+      transform: translateY(-2px);
+    }
+
+    @media screen and (max-width: 768px) {
+      .form-row {
+        flex-direction: column;
+      }
+
+      .main {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <a href="detail.html"><i class="fas fa-user" title="About"></i></a>
+    <a href="experience.html"><i class="fas fa-file-alt" title="Summary"></i></a>
+    <a href="education.html"><i class="fas fa-graduation-cap active" title="Education"></i></a>
+    <a href="skills.html"><i class="fas fa-tools" title="Skills"></i></a>
+    <a href="certificates.html"><i class="fas fa-certificate" title="Certificates"></i></a>
+    <a href="links.html"><i class="fas fa-link" title="Links"></i></a>
+  </div>
+
+  <div class="main">
+    <h2>Add your <span>education</span> details</h2>
+    <p class="desc">Share details about any colleges, courses, or training you attended.</p>
+
+    <form id="educationForm">
+      <div id="experienceContainer">
+        <div class="experience-entry">
+          <div class="form-group">
+            <label>School name</label>
+            <input type="text" class="school-name" placeholder="Oxford Software Institute & Oxford School">
+          </div>
+          <div class="form-group">
+            <label>School location</label>
+            <input type="text" class="school-location" placeholder="New Delhi, India">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Field of Study</label>
+              <input type="text" class="field-study" placeholder="Accounting">
+            </div>
+            <div class="form-group">
+              <label>Qualification</label>
+              <select class="qualification">
+                <option value="" selected disabled>Enter qualification</option>
+                <option value="diploma">Diploma</option>
+                <option value="associate">Associate Degree</option>
+                <option value="bachelor">Bachelor's Degree</option>
+                <option value="master">Master's Degree</option>
+                <option value="phd">PhD</option>
+                <option value="secondary">Higher Secondary</option>
+                <option value="others">Others</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Graduation Year</label>
+              <input type="text" class="grad-year" placeholder="2023">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btns">
+        <a href="experience.html" class="btn-back">Back</a>
+        <button type="button" class="btn-next" onclick="addExperience()">Add</button>
+        <a href="skills.html" class="btn-next" id="nextBtn">Next</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Storage key for CV data
+    const STORAGE_KEY = 'cvsnip_form_data';
+    let isDataLoaded = false;
+
+    // Function to save form data
+    function saveFormData() {
+      // Get existing data or create empty object
+      let existingData = {};
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          existingData = JSON.parse(stored);
+        }
+      } catch (e) {
+        console.error('Error parsing stored data:', e);
+      }
+
+      // Collect education entries
+      const educations = [];
+      const educationEntries = document.querySelectorAll('.experience-entry');
+      
+      educationEntries.forEach((entry, index) => {
+        const schoolName = entry.querySelector('.school-name')?.value || '';
+        const schoolLocation = entry.querySelector('.school-location')?.value || '';
+        const fieldOfStudy = entry.querySelector('.field-study')?.value || '';
+        const qualification = entry.querySelector('.qualification')?.value || '';
+        const graduationYear = entry.querySelector('.grad-year')?.value || '';
+
+        // Save entry even if partially filled
+        educations.push({
+          schoolName,
+          schoolLocation,
+          fieldOfStudy,
+          qualification,
+          graduationYear
+        });
+      });
+
+      // Update form data
+      const formData = {
+        ...existingData, // Keep existing data from other pages
+        education: educations
+      };
+
+      // Save to localStorage
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+      console.log('Education data saved:', formData);
+    }
+
+    // Function to load saved form data
+    function loadFormData() {
+      if (isDataLoaded) return;
+      
+      try {
+        const savedData = localStorage.getItem(STORAGE_KEY);
+        if (savedData) {
+          const formData = JSON.parse(savedData);
+          
+          if (formData.education && formData.education.length > 0) {
+            const container = document.getElementById('experienceContainer');
+            container.innerHTML = '';
+            
+            // Create entries for each saved education
+            formData.education.forEach((edu, index) => {
+              const newEntry = createNewEntry();
+              populateEntry(newEntry, edu);
+              container.appendChild(newEntry);
+            });
+          }
+          
+          console.log('Education data loaded:', formData);
+        }
+      } catch (e) {
+        console.error('Error loading saved data:', e);
+      }
+      
+      isDataLoaded = true;
+    }
+
+    // Function to create a new education entry
+    function createNewEntry() {
+      const template = `
+        <div class="experience-entry">
+          <div class="form-group">
+            <label>School name</label>
+            <input type="text" class="school-name" placeholder="Oxford Software Institute & Oxford School">
+          </div>
+          <div class="form-group">
+            <label>School location</label>
+            <input type="text" class="school-location" placeholder="New Delhi, India">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Field of Study</label>
+              <input type="text" class="field-study" placeholder="Accounting">
+            </div>
+            <div class="form-group">
+              <label>Qualification</label>
+              <select class="qualification">
+                <option value="" selected disabled>Enter qualification</option>
+                <option value="diploma">Diploma</option>
+                <option value="associate">Associate Degree</option>
+                <option value="bachelor">Bachelor's Degree</option>
+                <option value="master">Master's Degree</option>
+                <option value="phd">PhD</option>
+                <option value="secondary">Higher Secondary</option>
+                <option value="others">Others</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Graduation Year</label>
+              <input type="text" class="grad-year" placeholder="2023">
+            </div>
+          </div>
+        </div>
+      `;
+      const div = document.createElement('div');
+      div.innerHTML = template;
+      return div.firstElementChild;
+    }
+
+    // Function to populate an entry with data
+    function populateEntry(entry, data) {
+      if (data.schoolName) entry.querySelector('.school-name').value = data.schoolName;
+      if (data.schoolLocation) entry.querySelector('.school-location').value = data.schoolLocation;
+      if (data.fieldOfStudy) entry.querySelector('.field-study').value = data.fieldOfStudy;
+      if (data.qualification) entry.querySelector('.qualification').value = data.qualification;
+      if (data.graduationYear) entry.querySelector('.grad-year').value = data.graduationYear;
+    }
+
+    // Auto-save function with debouncing
+    let saveTimeout;
+    function autoSave() {
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(saveFormData, 500);
+    }
+
+    // Setup auto-save on input changes
+    function setupAutoSave() {
+      const container = document.getElementById('experienceContainer');
+      
+      // Use event delegation
+      container.addEventListener('input', function(e) {
+        if (e.target.matches('input[type="text"], select')) {
+          autoSave();
+        }
+      });
+
+      container.addEventListener('change', function(e) {
+        if (e.target.matches('select')) {
+          autoSave();
+        }
+      });
+
+      container.addEventListener('blur', function(e) {
+        if (e.target.matches('input[type="text"], select')) {
+          saveFormData();
+        }
+      }, true);
+    }
+
+    // Enhanced addExperience function
+    function addExperience() {
+      const container = document.getElementById("experienceContainer");
+      const newEntry = createNewEntry();
+      container.appendChild(newEntry);
+      
+      // Save data after adding new entry
+      setTimeout(saveFormData, 100);
+    }
+
+    // Initialize everything when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      setupAutoSave();
+      loadFormData();
+      
+      // Save data when Next button is clicked
+      document.getElementById('nextBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        saveFormData();
+        setTimeout(() => {
+          window.location.href = 'skills.html';
+        }, 100);
+      });
+      
+      // Save data when Back button is clicked
+      document.querySelector('.btn-back').addEventListener('click', function(e) {
+        e.preventDefault();
+        saveFormData();
+        setTimeout(() => {
+          window.location.href = 'experience.html';
+        }, 100);
+      });
+      
+      // Save data when user tries to leave the page
+      window.addEventListener('beforeunload', function() {
+        saveFormData();
+      });
+
+      // Save data when page becomes hidden
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+          saveFormData();
+        }
+      });
+    });
+
+    // Save data periodically as backup
+    setInterval(saveFormData, 5000);
+  </script>
+
+</body>
+</html>

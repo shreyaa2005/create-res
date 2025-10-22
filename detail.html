@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CVSnip - About You</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: #f8f9fc;
+    }
+
+    .sidebar {
+      width: 80px;
+      background-color: #081c64;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+      gap: 30px;
+    }
+
+    .sidebar i {
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sidebar i:hover {
+      color: #00ffd5;
+    }
+
+    .sidebar .active {
+      color: #ffdd57;
+      font-size: 24px;
+      text-shadow: 0 0 6px #ffdd57;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .main {
+      flex: 1;
+      padding: 40px 60px;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    .desc {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    /* Data populated notification */
+    .data-notification {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .data-notification i {
+      font-size: 18px;
+    }
+
+    .data-notification.show {
+      display: flex;
+      animation: slideInDown 0.5s ease-out;
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    form {
+      background-color: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      max-width: 800px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full-width {
+      flex: 1;
+      width: 100%;
+    }
+
+    label {
+      font-size: 14px;
+      margin-bottom: 6px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    /* Auto-filled indicator */
+    .auto-filled {
+      background-color: #e8f5e8 !important;
+      border-color: #4caf50 !important;
+      transition: all 0.3s ease;
+    }
+
+    .auto-filled + .auto-filled-badge {
+      display: inline-block;
+    }
+
+    .auto-filled-badge {
+      display: none;
+      background-color: #4caf50;
+      color: white;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 10px;
+      margin-left: 8px;
+      font-weight: 600;
+    }
+
+    input {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    textarea {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      resize: vertical;
+      min-height: 100px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    textarea:focus, input:focus {
+      outline: none;
+      border-color: #00f5a0;
+      box-shadow: 0 0 0 2px rgba(0, 245, 160, 0.2);
+    }
+
+    .btns {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    /* Profile Picture Upload Section */
+    .profile-section {
+      margin-bottom: 40px;
+      text-align: center;
+      padding-bottom: 30px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .profile-upload-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .profile-preview {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #e0e0e0;
+      background-color: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .profile-preview:hover {
+      border-color: #00f5a0;
+      box-shadow: 0 0 15px rgba(0, 245, 160, 0.3);
+    }
+
+    .profile-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-placeholder {
+      color: #999;
+      font-size: 48px;
+    }
+
+    .upload-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      cursor: pointer;
+    }
+
+    .profile-preview:hover .upload-overlay {
+      opacity: 1;
+    }
+
+    .upload-overlay i {
+      color: white;
+      font-size: 24px;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .upload-label {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #00f5a0;
+      color: #000;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .upload-label:hover {
+      background-color: #00e090;
+      transform: translateY(-2px);
+    }
+
+    .profile-note {
+      font-size: 12px;
+      color: #666;
+      margin-top: 10px;
+    }
+
+    .btns button, .btns a {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .btn-back {
+      border: 2px solid #000;
+      background-color: #fff;
+      color: #000;
+    }
+
+    .btn-back:hover {
+      background-color: #000;
+      color: #fff;
+    }
+
+    .btn-next {
+      background-color: #00f5a0;
+      color: #000;
+    }
+
+    .btn-next:hover {
+      background-color: #00e090;
+      transform: translateY(-2px);
+    }
+
+    @media screen and (max-width: 768px) {
+      .form-row {
+        flex-direction: column;
+      }
+
+      .main {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <a href="detail.html"><i class="fas fa-user active" title="About"></i></a>
+    <a href="experience.html"><i class="fas fa-file-alt" title="Summary"></i></a>
+    <a href="education.html"><i class="fas fa-graduation-cap" title="Education"></i></a>
+    <a href="skills.html"><i class="fas fa-tools" title="Skills"></i></a>
+    <a href="certificates.html"><i class="fas fa-certificate" title="Certificates"></i></a>
+    <a href="links.html"><i class="fas fa-link" title="Links"></i></a>
+  </div>
+
+  <div class="main">
+    <h2>About you..!!</h2>
+    
+    <!-- Data Populated Notification -->
+    <div class="data-notification" id="dataPopulatedNotification">
+      <i class="fas fa-magic"></i>
+      <div>
+        <strong>Great! We've pre-filled your information from your uploaded CV.</strong>
+        <br>
+        <small>Please review and edit any details as needed.</small>
+      </div>
+    </div>
+
+    <form id="aboutForm">
+      <!-- Profile Picture Upload Section -->
+      <div class="profile-section">
+        <h3 style="margin-bottom: 20px; color: #333; font-size: 20px;">Profile Picture</h3>
+        <div class="profile-upload-container">
+          <div class="profile-preview" onclick="document.getElementById('profilePic').click()">
+            <div class="profile-placeholder">
+              <i class="fas fa-user"></i>
+            </div>
+            <div class="upload-overlay">
+              <i class="fas fa-camera"></i>
+            </div>
+          </div>
+          <input type="file" id="profilePic" class="file-input" accept="image/*" onchange="previewImage(event)">
+        </div>
+        <br>
+        <label for="profilePic" class="upload-label">
+          <i class="fas fa-upload"></i> Choose Photo
+        </label>
+        <p class="profile-note">Recommended: Square image, at least 200x200px (JPG, PNG)</p>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstname">
+            First name
+            <span class="auto-filled-badge">Auto-filled</span>
+          </label>
+          <input type="text" id="firstname" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label for="surname">
+            Surname
+            <span class="auto-filled-badge">Auto-filled</span>
+          </label>
+          <input type="text" id="surname" placeholder="Doe">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="city">City</label>
+          <input type="text" id="city" placeholder="New Delhi">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="country">Country</label>
+          <input type="text" id="country" placeholder="India">
+        </div>
+        <div class="form-group">
+          <label for="pincode">Pin code</label>
+          <input type="text" id="pincode" placeholder="110001">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">
+            Phone
+            <span class="auto-filled-badge">Auto-filled</span>
+          </label>
+          <input type="tel" id="phone" placeholder="+91 9876543210">
+        </div>
+        <div class="form-group">
+          <label for="email">
+            Email
+            <span class="auto-filled-badge">Auto-filled</span>
+          </label>
+          <input type="email" id="email" placeholder="you@example.com">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label for="summary">Professional Summary</label>
+          <textarea id="summary" placeholder="Write a brief professional summary about yourself, your key skills, and career objectives. This will appear at the top of your CV to give employers a quick overview of your profile..."></textarea>
+        </div>
+      </div>
+
+      <div class="btns">
+        <a href="select.html" class="btn-back">Back</a>
+        <a href="experience.html" class="btn-next" id="nextBtn">Next</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Storage key for CV data
+    const STORAGE_KEY = 'cvsnip_form_data';
+    let hasAutoFilledData = false;
+
+    // Function to save form data to localStorage
+    function saveFormData() {
+      // Get existing data or create empty object
+      let existingData = {};
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          existingData = JSON.parse(stored);
+        }
+      } catch (e) {
+        console.error('Error parsing stored data:', e);
+      }
+
+      // Collect current form data
+      const formData = {
+        ...existingData, // Keep existing data from other pages
+        // Personal details from this page
+        firstName: document.getElementById('firstname').value || '',
+        lastName: document.getElementById('surname').value || '',
+        city: document.getElementById('city').value || '',
+        country: document.getElementById('country').value || '',
+        pincode: document.getElementById('pincode').value || '',
+        phone: document.getElementById('phone').value || '',
+        email: document.getElementById('email').value || '',
+        summary: document.getElementById('summary').value || '',
+        profilePicture: existingData.profilePicture || '' // Keep existing profile picture
+      };
+
+      // Save to localStorage
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+      console.log('Form data saved:', formData);
+    }
+
+    // Function to load saved form data
+    function loadFormData() {
+      try {
+        const savedData = localStorage.getItem(STORAGE_KEY);
+        if (savedData) {
+          const formData = JSON.parse(savedData);
+          
+          // Check if data was auto-populated from CV parsing
+          if (formData.firstName || formData.lastName || formData.email || formData.phone) {
+            hasAutoFilledData = true;
+          }
+          
+          // Populate form fields and mark auto-filled ones
+          if (formData.firstName) {
+            const field = document.getElementById('firstname');
+            field.value = formData.firstName;
+            if (hasAutoFilledData) markAsAutoFilled(field);
+          }
+          if (formData.lastName) {
+            const field = document.getElementById('surname');
+            field.value = formData.lastName;
+            if (hasAutoFilledData) markAsAutoFilled(field);
+          }
+          if (formData.city) document.getElementById('city').value = formData.city;
+          if (formData.country) document.getElementById('country').value = formData.country;
+          if (formData.pincode) document.getElementById('pincode').value = formData.pincode;
+          if (formData.phone) {
+            const field = document.getElementById('phone');
+            field.value = formData.phone;
+            if (hasAutoFilledData) markAsAutoFilled(field);
+          }
+          if (formData.email) {
+            const field = document.getElementById('email');
+            field.value = formData.email;
+            if (hasAutoFilledData) markAsAutoFilled(field);
+          }
+          if (formData.summary) document.getElementById('summary').value = formData.summary;
+          
+          // Restore profile picture if exists
+          if (formData.profilePicture) {
+            const preview = document.querySelector('.profile-preview');
+            preview.innerHTML = `<img src="${formData.profilePicture}" alt="Profile Picture">`;
+          }
+          
+          // Show notification if data was auto-populated
+          if (hasAutoFilledData) {
+            showDataPopulatedNotification();
+          }
+          
+          console.log('Form data loaded:', formData);
+        }
+      } catch (e) {
+        console.error('Error loading saved data:', e);
+      }
+    }
+
+    // Function to mark field as auto-filled
+    function markAsAutoFilled(field) {
+      field.classList.add('auto-filled');
+      const badge = field.parentElement.querySelector('.auto-filled-badge');
+      if (badge) {
+        badge.style.display = 'inline-block';
+      }
+    }
+
+    // Function to show data populated notification
+    function showDataPopulatedNotification() {
+      const notification = document.getElementById('dataPopulatedNotification');
+      notification.classList.add('show');
+      
+      // Auto-hide after 5 seconds
+      setTimeout(() => {
+        notification.style.opacity = '0';
+        setTimeout(() => {
+          notification.classList.remove('show');
+          notification.style.opacity = '1';
+        }, 300);
+      }, 5000);
+    }
+
+    // Auto-save function with debouncing
+    let saveTimeout;
+    function autoSave() {
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(saveFormData, 1000); // Save after 1 second of inactivity
+    }
+
+    // Setup auto-save on input changes
+    function setupAutoSave() {
+      const inputs = document.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], textarea');
+      inputs.forEach(input => {
+        input.addEventListener('input', autoSave);
+        input.addEventListener('blur', saveFormData); // Save immediately when field loses focus
+        
+        // Remove auto-filled styling when user starts typing
+        input.addEventListener('input', function() {
+          if (this.classList.contains('auto-filled')) {
+            this.classList.remove('auto-filled');
+            const badge = this.parentElement.querySelector('.auto-filled-badge');
+            if (badge) {
+              badge.style.display = 'none';
+            }
+          }
+        });
+      });
+    }
+
+    // Enhanced preview image function that also saves to localStorage
+    function previewImage(event) {
+      const file = event.target.files[0];
+      const preview = document.querySelector('.profile-preview');
+      
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const imageData = e.target.result;
+          preview.innerHTML = `<img src="${imageData}" alt="Profile Picture">`;
+          
+          // Save profile picture to localStorage
+          let existingData = {};
+          try {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+              existingData = JSON.parse(stored);
+            }
+          } catch (error) {
+            console.error('Error parsing stored data:', error);
+          }
+          
+          existingData.profilePicture = imageData;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(existingData));
+          console.log('Profile picture saved');
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Initialize everything when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      loadFormData();
+      setupAutoSave();
+      
+      // Save data when Next button is clicked
+      document.getElementById('nextBtn').addEventListener('click', function(e) {
+        saveFormData();
+        // Optional: Add a small delay to ensure data is saved
+        setTimeout(() => {
+          window.location.href = 'experience.html';
+        }, 100);
+        e.preventDefault();
+      });
+      
+      // Also save data when user tries to leave the page
+      window.addEventListener('beforeunload', function() {
+        saveFormData();
+      });
+    });
+
+    // Optional: Add a visual indicator when data is being saved
+    function showSaveIndicator() {
+      // You can add a small "Saved" indicator here if desired
+      console.log('Data saved automatically');
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Links - CVSnip</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      display: flex;
+      background-color: #f8f9fc;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 80px;
+      background-color: #081c64;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+      gap: 30px;
+    }
+
+    .sidebar i {
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sidebar i:hover {
+      color: #00ffd5;
+    }
+
+    .sidebar .active {
+      color: #ffdd57;
+      font-size: 24px;
+      text-shadow: 0 0 6px #ffdd57;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .main {
+      flex: 1;
+      padding: 40px 60px;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    h2 span {
+      color: #5b46d0;
+    }
+
+    .desc {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background-color: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      max-width: 900px;
+    }
+
+    .experience-entry {
+      margin-bottom: 30px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 30px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 14px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    select {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    .platform-icon {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .platform-icon i {
+      font-size: 18px;
+      width: 20px;
+    }
+
+    .github { color: #333; }
+    .linkedin { color: #0077b5; }
+    .twitter { color: #1da1f2; }
+    .instagram { color: #e4405f; }
+    .website { color: #6c5ce7; }
+    .hackerrank { color: #00ea64; }
+    .leetcode { color: #ffa116; }
+    .portfolio { color: #ff6b6b; }
+
+    .btns {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .btns button, .btns a {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .btn-back {
+      border: 2px solid #000;
+      background-color: #fff;
+      color: #000;
+    }
+
+    .btn-back:hover {
+      background-color: #000;
+      color: #fff;
+    }
+
+    .btn-next {
+      background-color: #00f5a0;
+      color: #000;
+    }
+
+    .btn-next:hover {
+      background-color: #00e090;
+      transform: translateY(-2px);
+    }
+
+    @media screen and (max-width: 768px) {
+      .form-row {
+        flex-direction: column;
+      }
+
+      .main {
+        padding: 20px;
+      }
+
+      .btns {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <a href="detail.html"><i class="fas fa-user" title="About"></i></a>
+    <a href="experience.html"><i class="fas fa-file-alt" title="Summary"></i></a>
+    <a href="education.html"><i class="fas fa-graduation-cap" title="Education"></i></a>
+    <a href="skills.html"><i class="fas fa-tools" title="Skills"></i></a>
+    <a href="certificates.html"><i class="fas fa-certificate" title="Certificates"></i></a>
+    <a href="links.html"><i class="fas fa-link active" title="Links"></i></a>
+  </div>
+
+  <div class="main">
+    <h2>Add your <span>links</span></h2>
+    <p class="desc">Share your social media profiles, portfolio, GitHub, and other professional links.</p>
+
+    <form id="linksForm">
+      <div id="experienceContainer">
+        <div class="experience-entry">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="platform">Platform</label>
+              <select class="platform">
+                <option value="">Select Platform</option>
+                <option value="github">GitHub</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="twitter">Twitter</option>
+                <option value="instagram">Instagram</option>
+                <option value="hackerrank">HackerRank</option>
+                <option value="leetcode">LeetCode</option>
+                <option value="portfolio">Portfolio</option>
+                <option value="website">Personal Website</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="custom-platform-label" style="display: none;">Custom Platform Name</label>
+              <input type="text" class="custom-platform" placeholder="Enter platform name" style="display: none;">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="linkUrl">URL</label>
+              <input type="url" class="link-url" placeholder="https://github.com/yourusername">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btns">
+        <a href="certificates.html" class="btn-back">Back</a>
+        <button type="button" class="btn-next" onclick="addExperience()">Add</button>
+        <a href="preview.html" class="btn-next" id="nextBtn">Next</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Storage key for CV data
+    const STORAGE_KEY = 'cvsnip_form_data';
+    let isDataLoaded = false;
+
+    // Function to save form data
+    function saveFormData() {
+      // Get existing data or create empty object
+      let existingData = {};
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          existingData = JSON.parse(stored);
+        }
+      } catch (e) {
+        console.error('Error parsing stored data:', e);
+      }
+
+      // Collect links entries
+      const links = [];
+      const linkEntries = document.querySelectorAll('.experience-entry');
+      
+      linkEntries.forEach((entry, index) => {
+        const platform = entry.querySelector('.platform')?.value || '';
+        const customPlatform = entry.querySelector('.custom-platform')?.value || '';
+        const linkUrl = entry.querySelector('.link-url')?.value || '';
+
+        // Save entry even if partially filled
+        links.push({
+          platform: platform === 'other' ? customPlatform : platform,
+          customPlatform: platform === 'other' ? customPlatform : '',
+          linkUrl
+        });
+      });
+
+      // Update form data
+      const formData = {
+        ...existingData, // Keep existing data from other pages
+        links: links
+      };
+
+      // Save to localStorage
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+      console.log('Links data saved:', formData);
+    }
+
+    // Function to load saved form data
+    function loadFormData() {
+      if (isDataLoaded) return;
+      
+      try {
+        const savedData = localStorage.getItem(STORAGE_KEY);
+        if (savedData) {
+          const formData = JSON.parse(savedData);
+          
+          if (formData.links && formData.links.length > 0) {
+            const container = document.getElementById('experienceContainer');
+            container.innerHTML = '';
+            
+            // Create entries for each saved link
+            formData.links.forEach((link, index) => {
+              const newEntry = createNewEntry();
+              populateEntry(newEntry, link);
+              container.appendChild(newEntry);
+            });
+          }
+          
+          console.log('Links data loaded:', formData);
+        }
+      } catch (e) {
+        console.error('Error loading saved data:', e);
+      }
+      
+      isDataLoaded = true;
+    }
+
+    // Function to create a new link entry
+    function createNewEntry() {
+      const template = `
+        <div class="experience-entry">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="platform">Platform</label>
+              <select class="platform">
+                <option value="">Select Platform</option>
+                <option value="github">GitHub</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="twitter">Twitter</option>
+                <option value="instagram">Instagram</option>
+                <option value="hackerrank">HackerRank</option>
+                <option value="leetcode">LeetCode</option>
+                <option value="portfolio">Portfolio</option>
+                <option value="website">Personal Website</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="custom-platform-label" style="display: none;">Custom Platform Name</label>
+              <input type="text" class="custom-platform" placeholder="Enter platform name" style="display: none;">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="linkUrl">URL</label>
+              <input type="url" class="link-url" placeholder="https://github.com/yourusername">
+            </div>
+          </div>
+        </div>
+      `;
+      const div = document.createElement('div');
+      div.innerHTML = template;
+      return div.firstElementChild;
+    }
+
+    // Function to populate an entry with data
+    function populateEntry(entry, data) {
+      if (data.platform || data.customPlatform) {
+        if (data.customPlatform && data.platform === data.customPlatform) {
+          // It's a custom platform
+          entry.querySelector('.platform').value = 'other';
+          entry.querySelector('.custom-platform').value = data.customPlatform;
+          entry.querySelector('.custom-platform').style.display = 'block';
+          entry.querySelector('.custom-platform-label').style.display = 'block';
+        } else {
+          entry.querySelector('.platform').value = data.platform;
+        }
+      }
+      if (data.linkUrl) entry.querySelector('.link-url').value = data.linkUrl;
+    }
+
+    // Auto-save function with debouncing
+    let saveTimeout;
+    function autoSave() {
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(saveFormData, 500);
+    }
+
+    // Setup auto-save on input changes
+    function setupAutoSave() {
+      const container = document.getElementById('experienceContainer');
+      
+      // Use event delegation
+      container.addEventListener('input', function(e) {
+        if (e.target.matches('input[type="text"], input[type="url"], select')) {
+          autoSave();
+        }
+      });
+
+      container.addEventListener('change', function(e) {
+        if (e.target.matches('select')) {
+          updateIcon(e.target);
+          autoSave();
+        }
+      });
+
+      container.addEventListener('blur', function(e) {
+        if (e.target.matches('input[type="text"], input[type="url"], select')) {
+          saveFormData();
+        }
+      }, true);
+    }
+
+    // Update icon function for platform selection
+    function updateIcon(selectElement) {
+      const customField = selectElement.closest('.experience-entry').querySelector('.custom-platform');
+      const customLabel = selectElement.closest('.experience-entry').querySelector('.custom-platform-label');
+      const value = selectElement.value;
+      
+      // Show/hide custom platform field
+      if (value === 'other') {
+        customField.style.display = 'block';
+        customLabel.style.display = 'block';
+      } else {
+        customField.style.display = 'none';
+        customLabel.style.display = 'none';
+        customField.value = ''; // Clear custom field when not needed
+      }
+      
+      // Auto-save when platform changes
+      autoSave();
+    }
+
+    // Enhanced addExperience function
+    function addExperience() {
+      const container = document.getElementById("experienceContainer");
+      const newEntry = createNewEntry();
+      container.appendChild(newEntry);
+      
+      // Save data after adding new entry
+      setTimeout(saveFormData, 100);
+    }
+
+    // Initialize everything when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      setupAutoSave();
+      loadFormData();
+      
+      // Save data when Next button is clicked
+      document.getElementById('nextBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        saveFormData();
+        setTimeout(() => {
+          window.location.href = 'preview.html';
+        }, 100);
+      });
+      
+      // Save data when Back button is clicked
+      document.querySelector('.btn-back').addEventListener('click', function(e) {
+        e.preventDefault();
+        saveFormData();
+        setTimeout(() => {
+          window.location.href = 'certificates.html';
+        }, 100);
+      });
+      
+      // Save data when user tries to leave the page
+      window.addEventListener('beforeunload', function() {
+        saveFormData();
+      });
+
+      // Save data when page becomes hidden
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+          saveFormData();
+        }
+      });
+    });
+
+    // Save data periodically as backup
+    setInterval(saveFormData, 5000);
+  </script>
+</body>
+</html>

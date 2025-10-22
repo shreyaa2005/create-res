@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skills Page</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: #f7f9fc;
+    }
+
+    .sidebar {
+      width: 80px;
+      background-color: #081c64;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+      gap: 30px;
+    }
+
+    .sidebar i {
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sidebar i:hover {
+      color: #00ffd5;
+    }
+
+    .sidebar .active {
+      color: #ffdd57;
+      font-size: 24px;
+      text-shadow: 0 0 6px #ffdd57;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-content h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .skills-box {
+      background-color: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 10px 10px 10px 25px;
+      font-size: 16px;
+      resize: none;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .btns {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+    }
+
+    .btns button, .btns a {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .btn-back {
+      border: 2px solid #000;
+      background-color: #fff;
+      color: #000;
+    }
+
+    .btn-back:hover {
+      background-color: #000;
+      color: #fff;
+    }
+
+    .btn-next {
+      background-color: #00f5a0;
+      color: #000;
+    }
+
+    .btn-next:hover {
+      background-color: #00e090;
+      transform: translateY(-2px);
+    }
+
+    @media screen and (max-width: 768px) {
+      .btns {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <a href="detail.html"><i class="fas fa-user" title="About"></i></a>
+    <a href="experience.html"><i class="fas fa-file-alt" title="Summary"></i></a>
+    <a href="education.html"><i class="fas fa-graduation-cap" title="Education"></i></a>
+    <a href="skills.html"><i class="fas fa-tools active" title="Skills"></i></a>
+    <a href="certificates.html"><i class="fas fa-certificate" title="Certificates"></i></a>
+    <a href="links.html"><i class="fas fa-link" title="Links"></i></a>
+  </div>
+
+  <div class="main-content">
+    <h1>Skills</h1>
+    <form id="skillsForm" style="flex: 1; display: flex; flex-direction: column;">
+      <div class="skills-box">
+        <label for="skillInput">Technical / Soft Skills:</label>
+        <textarea id="skillInput" placeholder="• Type your first skill..."></textarea>
+      </div>
+
+      <div class="skills-box">
+        <label for="languageInput">Languages Known:</label>
+        <textarea id="languageInput" placeholder="• English"></textarea>
+      </div>
+
+      <div class="btns">
+        <a href="education.html" class="btn-back">Back</a>
+        <a href="certificates.html" class="btn-next" id="nextBtn">Next</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Storage key for CV data
+    const STORAGE_KEY = 'cvsnip_form_data';
+
+    // Function to save form data to localStorage
+    function saveFormData() {
+      // Get existing data or create empty object
+      let existingData = {};
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          existingData = JSON.parse(stored);
+        }
+      } catch (e) {
+        console.error('Error parsing stored data:', e);
+      }
+
+      // Collect skills data
+      const skillsData = {
+        technicalSkills: document.getElementById('skillInput').value || '',
+        languages: document.getElementById('languageInput').value || ''
+      };
+
+      // Update form data
+      const formData = {
+        ...existingData, // Keep existing data from other pages
+        skills: skillsData
+      };
+
+      // Save to localStorage
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+      console.log('Skills data saved:', formData);
+    }
+
+    // Function to load saved form data
+    function loadFormData() {
+      try {
+        const savedData = localStorage.getItem(STORAGE_KEY);
+        if (savedData) {
+          const formData = JSON.parse(savedData);
+          
+          if (formData.skills) {
+            // Populate skills fields
+            if (formData.skills.technicalSkills) {
+              document.getElementById('skillInput').value = formData.skills.technicalSkills;
+            }
+            if (formData.skills.languages) {
+              document.getElementById('languageInput').value = formData.skills.languages;
+            }
+          }
+          
+          console.log('Skills data loaded:', formData);
+        }
+      } catch (e) {
+        console.error('Error loading saved data:', e);
+      }
+    }
+
+    // Auto-save function with debouncing
+    let saveTimeout;
+    function autoSave() {
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(saveFormData, 1000);
+    }
+
+    // Setup auto-save on input changes
+    function setupAutoSave() {
+      const textareas = document.querySelectorAll('textarea');
+      textareas.forEach(textarea => {
+        textarea.addEventListener('input', autoSave);
+        textarea.addEventListener('blur', saveFormData); // Save immediately when field loses focus
+      });
+    }
+
+    // Handle bullet points functionality
+    function handleBullets(textarea) {
+      textarea.addEventListener("keydown", function(e) {
+        const { selectionStart, value } = textarea;
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const before = value.substring(0, selectionStart);
+          const after = value.substring(selectionStart);
+          let insertBullet = "\n• ";
+          if (selectionStart === 0 || value[selectionStart - 1] === "\n") {
+            insertBullet = "• ";
+          }
+          textarea.value = before + insertBullet + after;
+          const pos = before.length + insertBullet.length;
+          textarea.setSelectionRange(pos, pos);
+          
+          // Auto-save after bullet addition
+          autoSave();
+        }
+      });
+
+      textarea.addEventListener("focus", function () {
+        if (textarea.value.trim() === "") {
+          textarea.value = "• ";
+        }
+      });
+    }
+
+    // Initialize everything when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      loadFormData();
+      setupAutoSave();
+      
+      // Setup bullet functionality
+      handleBullets(document.getElementById("skillInput"));
+      handleBullets(document.getElementById("languageInput"));
+      
+      // Save data when Next button is clicked
+      document.getElementById('nextBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        saveFormData();
+        setTimeout(() => {
+          window.location.href = 'certificates.html';
+        }, 100);
+      });
+      
+      // Save data when Back button is clicked
+      document.querySelector('.btn-back').addEventListener('click', function(e) {
+        e.preventDefault();
+        saveFormData();
+        setTimeout(() => {
+          window.location.href = 'education.html';
+        }, 100);
+      });
+      
+      // Save data when user tries to leave the page
+      window.addEventListener('beforeunload', function() {
+        saveFormData();
+      });
+    });
+  </script>
+</body>
+</html>

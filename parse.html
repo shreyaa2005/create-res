@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CV Builder</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 40px;
+            color: #2d3748;
+        }
+        .options-container {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .option-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            width: 300px;
+            padding: 30px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .option-card:hover {
+            border-color: #3182ce;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .recommended-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #bee3f8;
+            color: #2b6cb0;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+        #upload-option {
+            position: relative;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 50px;
+            border: none;
+            background-color: #10b981;
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+        button:disabled {
+            background-color: #d1d5db;
+            cursor: not-allowed;
+        }
+
+        /* Enhanced resume output styles */
+        #resume-output {
+            background: white;
+            border: 1px solid #cbd5e0;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 40px;
+            max-width: 700px;
+            color: #2d3748;
+            text-align: left;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .resume-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #10b981;
+        }
+
+        .resume-section h3 {
+            color: #2d3748;
+            margin-bottom: 12px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resume-section h3 i {
+            color: #10b981;
+        }
+
+        .resume-content {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #e6fffa;
+            color: #047857;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .experience-item, .education-item {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .continue-btn {
+            background-color: #3182ce;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .continue-btn:hover {
+            background-color: #2c5aa0;
+            transform: translateY(-2px);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #10b981;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        .status-success {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .status-error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>How do you want to build your CV?</h1>
+        <div class="options-container">
+            <a href="detail.html" class="option-card" id="create-option" tabindex="0">
+                <div>
+                    <svg fill="none" stroke="currentColor" width="40" height="40" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                </div>
+                <h3>Create a new CV</h3>
+                <p>We'll help you create a CV step-by-step</p>
+            </a>
+            
+            <label for="cv-upload" class="option-card" id="upload-option" tabindex="0">
+                <div class="recommended-badge">Recommended option to save you time</div>
+                <div>
+                    <svg fill="none" stroke="currentColor" width="40" height="40" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/>
+                    </svg>
+                </div>
+                <h3>I already have a CV</h3>
+                <p>Upload your CV (Word, PDF, Images supported)</p>
+            </label>
+            <input type="file" id="cv-upload" accept=".doc,.docx,.pdf,.png,.jpg,.jpeg" style="display:none;" />
+        </div>
+        <button id="upload-btn" disabled>Upload & Process CV</button>
+
+        <div id="resume-output">
+            <h2 style="color: #2d3748; margin-bottom: 25px; text-align: center;">
+                <i class="fas fa-file-alt" style="color: #10b981; margin-right: 10px;"></i>
+                Parsed Resume Data
+            </h2>
+            <div id="parsed-content"></div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="continue-btn" onclick="populateFormsAndContinue()">
+                    Continue with This Data
+                    <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script>
+        const fileInput = document.getElementById('cv-upload');
+        const uploadBtn = document.getElementById('upload-btn');
+        const parsedContent = document.getElementById('parsed-content');
+        const resumeOutput = document.getElementById('resume-output');
+
+        let selectedFile = null;
+        let parsedResumeData = null;
+
+        // Storage key for CV data
+        const STORAGE_KEY = 'cvsnip_form_data';
+
+        // Enable button when a file is selected
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                selectedFile = fileInput.files[0];
+                uploadBtn.disabled = false;
+                uploadBtn.innerHTML = `Upload & Process CV (${selectedFile.name})`;
+            } else {
+                selectedFile = null;
+                uploadBtn.disabled = true;
+                uploadBtn.innerHTML = 'Upload & Process CV';
+            }
+        });
+
+        uploadBtn.addEventListener('click', () => {
+            if (!selectedFile) return;
+            
+            uploadBtn.disabled = true;
+            uploadBtn.innerHTML = `<span class="loading-spinner"></span> Processing ${selectedFile.name}...`;
+            resumeOutput.style.display = "none";
+            parsedContent.innerHTML = "";
+
+            const formData = new FormData();
+            formData.append('cv', selectedFile);
+
+            fetch('http://localhost:3000/api/upload-cv', {
+                method: 'POST',
+                body: formData
+            })
+            .then(async res => {
+                if(!res.ok) {
+                    throw new Error('Server error: ' + res.statusText);
+                }
+                return res.json();
+            })
+            .then(data => {
+                uploadBtn.disabled = false;
+                uploadBtn.innerHTML = "Upload & Process CV";
+                resumeOutput.style.display = "block";
+                
+                // Scroll to results
+                resumeOutput.scrollIntoView({ behavior: 'smooth' });
+
+                if(data.error){
+                    parsedContent.innerHTML = `
+                        <div class="status-message status-error">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Error: ${data.error}
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Store the parsed data globally
+                parsedResumeData = data;
+                
+                // Display success message
+                parsedContent.innerHTML = `
+                    <div class="status-message status-success">
+                        <i class="fas fa-check-circle"></i>
+                        Resume processed successfully! Review the extracted information below.
+                    </div>
+                ` + formatResumeData(data);
+            })
+            .catch(err => {
+                uploadBtn.disabled = false;
+                uploadBtn.innerHTML = "Upload & Process CV";
+                resumeOutput.style.display = "block";
+                parsedContent.innerHTML = `
+                    <div class="status-message status-error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Error: ${err.message}
+                    </div>
+                `;
+            });
+        });
+
+        function formatResumeData(data) {
+            let html = '';
+
+            // Personal Information
+            html += `
+                <div class="resume-section">
+                    <h3><i class="fas fa-user"></i>Personal Information</h3>
+                    <div class="resume-content">
+                        <p><strong>Name:</strong> ${data.name || 'Not found'}</p>
+                        <p><strong>Email:</strong> ${data.email || 'Not found'}</p>
+                        <p><strong>Phone:</strong> ${data.phone || 'Not found'}</p>
+                    </div>
+                </div>
+            `;
+
+            // Experience
+            if (data.experience && data.experience.length > 0) {
+                html += `
+                    <div class="resume-section">
+                        <h3><i class="fas fa-briefcase"></i>Experience (${data.experience.length} items found)</h3>
+                        <div class="resume-content">
+                `;
+                data.experience.forEach((exp, index) => {
+                    html += `<div class="experience-item">${exp}</div>`;
+                });
+                html += `</div></div>`;
+            }
+
+            // Education
+            if (data.education && data.education.length > 0) {
+                html += `
+                    <div class="resume-section">
+                        <h3><i class="fas fa-graduation-cap"></i>Education (${data.education.length} items found)</h3>
+                        <div class="resume-content">
+                `;
+                data.education.forEach((edu, index) => {
+                    html += `<div class="education-item">${edu}</div>`;
+                });
+                html += `</div></div>`;
+            }
+
+            // Skills
+            if (data.skills && data.skills.length > 0) {
+                html += `
+                    <div class="resume-section">
+                        <h3><i class="fas fa-tools"></i>Skills (${data.skills.length} items found)</h3>
+                        <div class="resume-content">
+                `;
+                data.skills.forEach(skill => {
+                    html += `<span class="skill-tag">${skill}</span>`;
+                });
+                html += `</div></div>`;
+            }
+
+            return html;
+        }
+
+        function populateFormsAndContinue() {
+            if (!parsedResumeData) {
+                alert('No parsed data available');
+                return;
+            }
+
+            // Get existing data or create empty object
+            let existingData = {};
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    existingData = JSON.parse(stored);
+                }
+            } catch (e) {
+                console.error('Error parsing stored data:', e);
+            }
+
+            // Parse the name
+            let firstName = '';
+            let lastName = '';
+            if (parsedResumeData.name && parsedResumeData.name !== 'Not found') {
+                const nameParts = parsedResumeData.name.trim().split(' ');
+                firstName = nameParts[0] || '';
+                lastName = nameParts.slice(1).join(' ') || '';
+            }
+
+            // Create comprehensive form data
+            const formData = {
+                ...existingData,
+                // Personal details
+                firstName: firstName,
+                lastName: lastName,
+                email: parsedResumeData.email !== 'Not found' ? parsedResumeData.email : '',
+                phone: parsedResumeData.phone !== 'Not found' ? parsedResumeData.phone : '',
+                city: '',
+                country: '',
+                pincode: '',
+                summary: '',
+                profilePicture: existingData.profilePicture || '',
+
+                // Experience data
+                experiences: parsedResumeData.experience ? parsedResumeData.experience.map(exp => ({
+                    jobTitle: exp.substring(0, 100), // Use first 100 chars as job title
+                    startDate: '',
+                    endDate: '',
+                    currentWork: false,
+                    city: '',
+                    country: ''
+                })) : [],
+
+                // Education data
+                education: parsedResumeData.education ? parsedResumeData.education.map(edu => ({
+                    schoolName: edu.substring(0, 100),
+                    schoolLocation: '',
+                    fieldOfStudy: '',
+                    qualification: '',
+                    graduationYear: ''
+                })) : [],
+
+                // Skills data
+                skills: {
+                    technicalSkills: parsedResumeData.skills ? parsedResumeData.skills.join('\n• ') : '',
+                    languages: ''
+                },
+
+                // Initialize empty arrays for other sections
+                certificates: [],
+                links: []
+            };
+
+            // Save to localStorage
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+            
+            console.log('Form data populated:', formData);
+            
+            // Show success message and redirect
+            const continueBtn = document.querySelector('.continue-btn');
+            continueBtn.innerHTML = '<i class="fas fa-check"></i> Data Saved! Redirecting...';
+            continueBtn.disabled = true;
+            
+            setTimeout(() => {
+                window.location.href = 'detail.html';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
